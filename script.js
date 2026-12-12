@@ -10,7 +10,13 @@ function setLanguage(nextLanguage) {
   document.querySelectorAll("[data-en]").forEach((element) => {
     element.textContent = element.dataset[language];
   });
-  languageButton.textContent = language === "zh" ? "EN" : "中文";
+  languageButton.querySelector("span").textContent = language === "zh" ? "EN" : "中文";
+  document.title = language === "zh" ? "尹致君 · 北京大学" : "Zhijun Yin · Peking University";
+  document.querySelector("nav").setAttribute("aria-label", language === "zh" ? "主导航" : "Main navigation");
+  document.querySelector(".paper-image").setAttribute(
+    "aria-label",
+    language === "zh" ? "阅读 Nav4Manip 论文" : "Read the Nav4Manip paper",
+  );
   languageButton.setAttribute(
     "aria-label",
     language === "zh" ? "Switch to English" : "切换到中文",
@@ -25,6 +31,33 @@ languageButton.addEventListener("click", () =>
   setLanguage(language === "en" ? "zh" : "en"),
 );
 setLanguage(language);
+
+const navItems = Array.from(document.querySelectorAll("nav a"), (link) => ({
+  link,
+  section: document.querySelector(link.hash),
+}));
+const header = document.querySelector(".header");
+let currentLink;
+function updateNavigation() {
+  const top = header.offsetHeight;
+  const atBottom = window.scrollY > 0 &&
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  let active = navItems[0];
+  for (const item of navItems) {
+    const y = item.section.getBoundingClientRect().top;
+    if (atBottom || y <= top + 40) active = item;
+    // On tall screens, several anchors may share the last scroll position.
+    if (atBottom && item.link.hash === location.hash && y >= top) break;
+  }
+  if (active.link === currentLink) return;
+  currentLink?.removeAttribute("aria-current");
+  currentLink = active.link;
+  currentLink.setAttribute("aria-current", "location");
+}
+document.addEventListener("scroll", updateNavigation, { passive: true });
+window.addEventListener("hashchange", updateNavigation);
+new ResizeObserver(updateNavigation).observe(document.body);
+updateNavigation();
 
 const citationToggle = document.querySelector("#citation-toggle");
 const citation = document.querySelector("#citation");
