@@ -362,6 +362,10 @@ h1 span {
   text-wrap: balance;
 }
 .authors { font-size: 14px; color: var(--copy); }
+.team-credits p + p { margin-top: 3px; }
+.team-credits b { margin-right: .5em; color: var(--ink); font-weight: 600; }
+.full-team { color: var(--blue); white-space: nowrap; }
+.full-team:hover { text-decoration: underline; }
 .authors sup { vertical-align: .35em; font-size: .8em; line-height: 0; }
 .authors strong {
   color: var(--blue);
