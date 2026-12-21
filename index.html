@@ -6,14 +6,40 @@
     <title>Zhijun Yin · Peking University</title>
     <meta
       name="description"
-      content="Zhijun Yin, undergraduate at Peking University. Research in embodied intelligence, world models, physical AI, navigation, humanoids, and loco-manipulation. Co-first author of Nav4Manip."
+      content="Zhijun Yin, undergraduate at Peking University. Research in embodied intelligence, world models, physical AI, navigation, humanoids, and loco-manipulation. Co-first author of Nav4Manip and contributor to PhyStory."
     />
     <meta name="theme-color" content="#f7f9ff" />
     <link rel="icon" href="assets/yinfty.svg?v=2" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=libertine-1" />
-    <script src="script.js?v=weiming-1" defer></script>
+    <link rel="stylesheet" href="style.css?v=phystory-1" />
+    <script src="script.js?v=phystory-1" defer></script>
   </head>
   <body>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <symbol id="icon-pdf" viewBox="0 0 24 24">
+        <path
+        d="M5 9V3a1 1 0 0 1 1-1h9l5 5v2M20 17v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-4M15 2v5h5M8 19h8"
+        />
+        <rect x="3" y="9" width="19" height="8" rx="1.5" />
+        <path
+        stroke-width="1"
+        d="M6 15v-4h1.2a1 1 0 0 1 0 2H6M10.5 15v-4h1c2 0 2 4 0 4h-1ZM16 15v-4h2.5M16 13h2"
+        />
+      </symbol>
+      <symbol id="icon-project" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </symbol>
+      <symbol id="icon-bibtex" viewBox="0 0 24 24">
+        <path
+        d="M9 5H7a2 2 0 0 0-2 2v3l-2 2 2 2v3a2 2 0 0 0 2 2h2M15 5h2a2 2 0 0 1 2 2v3l2 2-2 2v3a2 2 0 0 1-2 2h-2"
+        />
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2.5"/>
+        <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
+      </symbol>
+    </svg>
     <a class="skip" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
     <header class="header">
       <div class="wrap header-inner">
@@ -23,7 +49,7 @@
         </a>
         <nav aria-label="Main navigation">
           <a href="#main" data-en="About" data-zh="简介">About</a>
-          <a href="#research" data-en="Publication" data-zh="论文">Publication</a>
+          <a href="#research" data-en="Publications" data-zh="论文">Publications</a>
           <a href="#experience" data-en="Experience" data-zh="经历">Experience</a>
           <a href="#awards" data-en="Honors" data-zh="荣誉">Honors</a>
         </nav>
@@ -124,12 +150,77 @@
       </div>
 
       <section id="research" class="section">
-        <h2 data-en="Publication" data-zh="论文成果">Publication</h2>
+        <h2 data-en="Publications" data-zh="论文成果">Publications</h2>
+        <article class="publication">
+          <a class="paper-image" href="https://evophys.com/research/phystory/PhyStory.pdf"
+            aria-label="Read the PhyStory technical report" data-label-zh="阅读 PhyStory 技术报告">
+            <img src="assets/phystory.png" width="942" height="494"
+              alt="PhyStory examples of hand interactions, physical dynamics and object memory" />
+          </a>
+          <div class="paper-content">
+            <p class="paper-meta">
+              <span data-en="Technical Report · 2026" data-zh="技术报告 · 2026">Technical Report · 2026</span>
+              <span data-en="Contributor" data-zh="贡献者">Contributor</span>
+            </p>
+            <h3><a href="https://evophys.com/research/phystory/PhyStory.pdf">PhyStory</a></h3>
+            <p class="paper-subtitle">Persistent Chronological Memory and Real-Time Egocentric World Modeling</p>
+            <p class="authors">
+              EvoPhys Team · <a href="https://evophys.com/research/phystory/PhyStory.pdf#page=28"><strong>Zhijun Yin</strong></a>
+              <span data-en="(p. 28)" data-zh="（第 28 页）">(p. 28)</span>
+            </p>
+            <p class="paper-description"
+              data-en="PhyStory generates first-person video in real time from head and hand movements. It uses up to 17 minutes of visual history to track how objects change, even after they leave the camera’s view."
+              data-zh="PhyStory 根据头部和手部动作实时生成第一视角视频。即使物体离开视野，模型也能根据最长 17 分钟的交互历史，记住物体的位置和状态变化。"
+            >
+              PhyStory generates first-person video in real time from head and hand movements. It uses up to 17 minutes of visual history to track how objects change, even after they leave the camera’s view.
+            </p>
+            <div class="paper-links">
+              <a href="https://evophys.com/research/phystory/PhyStory.pdf">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-pdf" /></svg>
+                <span>PDF</span>
+              </a>
+              <a href="https://github.com/EvoPhys-AI/PhyStory">
+                <img class="brand-icon" src="assets/github.svg" width="18" height="18" alt="" />
+                <span data-en="Code" data-zh="代码">Code</span>
+              </a>
+              <a href="https://evophys.com/model">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-project" /></svg>
+                <span data-en="Project page" data-zh="项目主页">Project page</span>
+              </a>
+              <button
+                class="citation-toggle"
+                aria-expanded="false"
+                aria-controls="citation-phystory"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bibtex" /></svg>
+                <span>BibTeX</span>
+              </button>
+            </div>
+          </div>
+          <div class="citation" id="citation-phystory" hidden>
+            <div class="citation-toolbar">
+              <span data-en="Cite this work" data-zh="引用此报告">Cite this work</span>
+              <span class="copy-status" role="status"></span>
+              <button class="copy-citation">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy" /></svg>
+                <span data-en="Copy" data-zh="复制">Copy</span>
+              </button>
+            </div>
+            <pre><code>@techreport{evophys2026phystory,
+  author      = {{EvoPhys Team}},
+  title       = {{PhyStory Technical Report: Persistent Chronological Memory and Real-Time Egocentric World Modeling}},
+  institution = {EvoPhys AI},
+  year        = {2026},
+  url         = {https://evophys.com/research/phystory/PhyStory.pdf}
+}</code></pre>
+          </div>
+        </article>
+
         <article class="publication">
           <a
             class="paper-image"
             href="https://arxiv.org/pdf/2611.34655"
-            aria-label="Read the Nav4Manip paper"
+            aria-label="Read the Nav4Manip paper" data-label-zh="阅读 Nav4Manip 论文"
             ><img
               src="assets/nav4manip.png"
               width="794"
@@ -171,30 +262,10 @@
               model for dexterous manipulation.
             </p>
             <div class="paper-links">
-              <a href="https://arxiv.org/pdf/2611.34655"
-                ><svg
-                  class="pdf-icon"
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M5 9V3a1 1 0 0 1 1-1h9l5 5v2M20 17v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-4M15 2v5h5M8 19h8"
-                  />
-                  <rect x="3" y="9" width="19" height="8" rx="1.5" />
-                  <path
-                    stroke-width="1"
-                    d="M6 15v-4h1.2a1 1 0 0 1 0 2H6M10.5 15v-4h1c2 0 2 4 0 4h-1ZM16 15v-4h2.5M16 13h2"
-                  /></svg
-                ><span>PDF</span></a
-              >
+              <a href="https://arxiv.org/pdf/2611.34655">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-pdf" /></svg>
+                <span>PDF</span>
+              </a>
               <a class="arxiv-button" href="https://arxiv.org/abs/2611.34655"
                 ><img
                   class="brand-icon"
@@ -204,59 +275,26 @@
                   alt=""
                 /><span>arXiv</span></a
               >
-              <a href="https://Nav4Manip-web.github.io/"
-                ><svg
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <ellipse cx="12" cy="12" rx="4" ry="9" />
-                  <path d="M3 12h18" /></svg
-                ><span data-en="Project page" data-zh="项目主页"
-                  >Project page</span
-                ></a
-              >
+              <a href="https://Nav4Manip-web.github.io/">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-project" /></svg>
+                <span data-en="Project page" data-zh="项目主页">Project page</span>
+              </a>
               <button
-                id="citation-toggle"
+                class="citation-toggle"
                 aria-expanded="false"
-                aria-controls="citation"
+                aria-controls="citation-nav4manip"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M9 5H7a2 2 0 0 0-2 2v3l-2 2 2 2v3a2 2 0 0 0 2 2h2M15 5h2a2 2 0 0 1 2 2v3l2 2-2 2v3a2 2 0 0 1-2 2h-2"
-                  /></svg
-                ><span>BibTeX</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bibtex" /></svg>
+                <span>BibTeX</span>
               </button>
             </div>
           </div>
-          <div id="citation" hidden>
+          <div class="citation" id="citation-nav4manip" hidden>
             <div class="citation-toolbar">
               <span data-en="Cite this work" data-zh="引用此论文">Cite this work</span>
-              <span id="copy-status" role="status"></span>
-              <button id="copy-citation">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="8" y="8" width="13" height="13" rx="2.5"/>
-                  <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
-                </svg>
+              <span class="copy-status" role="status"></span>
+              <button class="copy-citation">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-copy" /></svg>
                 <span data-en="Copy" data-zh="复制">Copy</span>
               </button>
             </div>

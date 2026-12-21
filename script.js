@@ -13,15 +13,15 @@ function setLanguage(nextLanguage) {
   languageButton.querySelector("span").textContent = language === "zh" ? "EN" : "中文";
   document.title = language === "zh" ? "尹致君 · 北京大学" : "Zhijun Yin · Peking University";
   document.querySelector("nav").setAttribute("aria-label", language === "zh" ? "主导航" : "Main navigation");
-  document.querySelector(".paper-image").setAttribute(
-    "aria-label",
-    language === "zh" ? "阅读 Nav4Manip 论文" : "Read the Nav4Manip paper",
-  );
+  document.querySelectorAll(".paper-image").forEach((link) => {
+    link.dataset.labelEn ??= link.getAttribute("aria-label");
+    link.setAttribute("aria-label", language === "zh" ? link.dataset.labelZh : link.dataset.labelEn);
+  });
   languageButton.setAttribute(
     "aria-label",
     language === "zh" ? "Switch to English" : "切换到中文",
   );
-  document.querySelector("#copy-status").textContent = "";
+  document.querySelectorAll(".copy-status").forEach((status) => { status.textContent = ""; });
   try {
     localStorage.setItem("homepage-language", language);
   } catch {}
@@ -59,39 +59,41 @@ window.addEventListener("hashchange", updateNavigation);
 new ResizeObserver(updateNavigation).observe(document.body);
 updateNavigation();
 
-const citationToggle = document.querySelector("#citation-toggle");
-const citation = document.querySelector("#citation");
-citationToggle.addEventListener("click", () => {
-  citation.hidden = !citation.hidden;
-  citationToggle.setAttribute("aria-expanded", String(!citation.hidden));
-});
+document.querySelectorAll(".publication").forEach((paper) => {
+  const citationToggle = paper.querySelector(".citation-toggle");
+  const citation = paper.querySelector(".citation");
+  const status = citation.querySelector(".copy-status");
+  let copyFeedbackAnimation;
 
-let copyFeedbackAnimation;
+  citationToggle.addEventListener("click", () => {
+    citation.hidden = !citation.hidden;
+    citationToggle.setAttribute("aria-expanded", String(!citation.hidden));
+  });
 
-document.querySelector("#copy-citation").addEventListener("click", async () => {
-  const code = citation.querySelector("code");
-  const status = document.querySelector("#copy-status");
-  copyFeedbackAnimation?.cancel();
-  try {
-    await navigator.clipboard.writeText(code.textContent);
-    status.textContent = language === "zh" ? "已复制" : "Copied";
-    copyFeedbackAnimation = status.animate([{ opacity: 1 }, { opacity: 0 }], {
-      delay: 3000,
-      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? 0
-        : 800,
-      easing: "ease-out",
-      fill: "forwards",
-    });
-  } catch {
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(code);
-    selection.removeAllRanges();
-    selection.addRange(range);
-    status.textContent =
-      language === "zh"
-        ? "已选中，请按 Ctrl/Cmd+C 复制"
-        : "Selected. Press Ctrl/Cmd+C to copy.";
-  }
+  citation.querySelector(".copy-citation").addEventListener("click", async () => {
+    const code = citation.querySelector("code");
+    copyFeedbackAnimation?.cancel();
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = language === "zh" ? "已复制" : "Copied";
+      copyFeedbackAnimation = status.animate([{ opacity: 1 }, { opacity: 0 }], {
+        delay: 3000,
+        duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? 0
+          : 800,
+        easing: "ease-out",
+        fill: "forwards",
+      });
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent =
+        language === "zh"
+          ? "已选中，请按 Ctrl/Cmd+C 复制"
+          : "Selected. Press Ctrl/Cmd+C to copy.";
+    }
+  });
 });
