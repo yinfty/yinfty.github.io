@@ -650,8 +650,13 @@ footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 541px) {
   .phystory-links {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 480px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    max-width: 520px;
+    gap: 8px;
   }
-  .phystory-links > * { padding-inline: 5px; }
+  .phystory-links > * { grid-column: span 3; padding-inline: 3px; gap: 5px; }
+  .phystory-links > :nth-child(n+5) { grid-column: span 4; }
+}
+@media (max-width: 540px) {
+  .phystory-links .citation-toggle { grid-column: 1 / -1; }
 }
